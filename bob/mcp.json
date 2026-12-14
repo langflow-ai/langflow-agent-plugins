@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "langflow": {
+      "command": "uvx",
+      "args": ["--from", "lfx==1.14.0", "lfx-mcp"],
+      "env": {
+        "LANGFLOW_SERVER_URL": "${env:LANGFLOW_SERVER_URL}",
+        "LANGFLOW_API_KEY": "${env:LANGFLOW_API_KEY}"
+      }
+    }
+  }
+}

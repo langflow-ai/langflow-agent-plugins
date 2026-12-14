@@ -1,0 +1,12 @@
+{
+  "name": "langflow",
+  "interface": { "displayName": "Langflow" },
+  "plugins": [
+    {
+      "name": "langflow",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
