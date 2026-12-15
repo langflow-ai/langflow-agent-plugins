@@ -20,6 +20,6 @@ Use `batch` to send several actions in one call. Refer to an earlier action's re
 
 - Connections are type-safe. An output's types must overlap with the target input's `input_types`.
 - An output named `component_as_tool` turns a component into a tool for an Agent component.
-- Do not put secrets in component fields. Ask the user to store an API key as a global variable in Langflow, and refer to the variable.
-- `delete_flow`, `remove_component`, and `update_flow_from_spec` change or remove the user's work. Confirm with the user before you call them.
+- Do not put secrets in component fields. Ask the user to store an API key as a global variable in Langflow. Then call `list_variable_names` and set the field with `configure_component` and `use_variable`. If those are not available, ask the user to pick the variable for that field in the Langflow UI.
+- `delete_flow`, `remove_component`, `disconnect_components`, `update_flow_from_spec`, and `restore_flow_version` change or remove the user's work. Confirm with the user before you call them.
 - If a call fails with an authentication error, tell the user to check `LANGFLOW_API_KEY` and `LANGFLOW_SERVER_URL`. Do not retry with other credentials.

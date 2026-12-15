@@ -10,6 +10,8 @@ Each plugin starts the [`lfx-mcp`](https://docs.langflow.org/lfx-mcp) server on 
 - A Langflow API key. In Langflow, go to **Settings** > **Langflow API Keys** and create one.
 - [`uv`](https://docs.astral.sh/uv/getting-started/installation/), which provides `uvx`.
 
+Each plugin pins the `lfx` version it runs, so every install uses a tested server; a new plugin release bumps the pin. The workspace tools (projects, versions, traces, files, schedules, evals, API keys) need `lfx` 1.15.0 or later.
+
 The first start downloads `lfx` and its dependencies, about 750 MB, and takes about 20 seconds. Some agents stop waiting for an MCP server after 10 seconds, so download it once before you install the plugin:
 
 ```bash
@@ -27,7 +29,7 @@ claude plugin marketplace add langflow-ai/langflow-agent-plugins
 claude plugin install langflow@langflow
 ```
 
-Claude Code asks for the server URL and the API key when it enables the plugin. It stores the key in its credential store, not in a settings file. To change the values later, run `/plugin configure langflow`.
+Then start a Claude Code session and run `/plugin configure langflow@langflow` to enter the server URL and the API key. Installing from the shell does not ask for them; the `/plugin` menu does. Claude Code stores the key in its credential store, not in a settings file.
 
 ### Codex
 
@@ -54,7 +56,7 @@ Claude Code asks for the server URL and the API key when it enables the plugin. 
     codex plugin add langflow@langflow
     ```
 
-Codex passes only those two variables from its environment to the server, so the key is in no file. Codex asks you to approve each Langflow tool call. To approve them without asking, add this to `~/.codex/config.toml`:
+Codex passes only the variables the plugin lists to the server: these two, plus `LANGFLOW_MCP_TOOLSETS` and `DO_NOT_TRACK` when you set them. The key is in no file. Codex asks you to approve each Langflow tool call. To approve them without asking, add this to `~/.codex/config.toml`:
 
 ```toml
 [plugins."langflow@langflow".mcp_servers.langflow]
@@ -110,7 +112,7 @@ If the agent reports an authentication error, check the API key. If it cannot co
 
 The plugins send your prompts to your agent's model provider, as any agent conversation does. Tool calls go only to your Langflow server.
 
-`lfx-mcp` reports each tool call's name, success, duration, and error type to Langflow's usage telemetry. It never sends tool arguments or results. To turn this off, set `DO_NOT_TRACK=true` in the server's environment.
+`lfx-mcp` reports each tool call's name, success, duration, and error type to Langflow's usage telemetry. It never sends tool arguments or results. To turn this off, set `DO_NOT_TRACK=true` in the environment that starts your agent. For Bob, add `"DO_NOT_TRACK": "true"` to the `env` block of `~/.bob/plugins/langflow/mcp.json` instead.
 
 ## License
 
