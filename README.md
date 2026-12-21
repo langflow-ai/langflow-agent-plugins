@@ -29,7 +29,7 @@ claude plugin marketplace add langflow-ai/langflow-agent-plugins
 claude plugin install langflow@langflow
 ```
 
-Then start a Claude Code session and run `/plugin configure langflow@langflow` to enter the server URL, the API key, and optionally the tool groups. Installing from the shell does not ask for them; the `/plugin` menu does. Claude Code stores the key in its credential store, not in a settings file.
+Then start a Claude Code session and run `/plugin configure langflow@langflow` to enter the server URL, the API key, and optionally the tool groups. Installing from the shell does not ask for them; the `/plugin` menu does. Claude Code stores the key in its credential store, not in a settings file. In a script, pipe the values as JSON instead: `claude plugin configure langflow@langflow --values-stdin`.
 
 ### Codex
 
@@ -98,7 +98,7 @@ Bob 2.3.0 or later loads plugins from `~/.bob/plugins/`. Bob has no install-by-l
 2. Set `LANGFLOW_SERVER_URL` and `LANGFLOW_API_KEY` as user environment variables, then restart Bob. The plugin's `mcp.json` reads them with `${env:LANGFLOW_SERVER_URL}` and `${env:LANGFLOW_API_KEY}`, so the key is in no file.
 
     - Windows: `setx LANGFLOW_SERVER_URL http://localhost:7860` and `setx LANGFLOW_API_KEY <your-langflow-api-key>`.
-    - macOS: start Bob from a terminal where both variables are exported, for example with `open -a "IBM Bob"`.
+    - macOS: quit Bob, then start it from a terminal where both variables are exported, for example with `open -a "IBM Bob"`. If Bob is already running, `open` only brings it to the front and the variables do not reach it.
 
 To update, pull the clone and copy the files again.
 
