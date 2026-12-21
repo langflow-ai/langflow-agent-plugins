@@ -1,4 +1,4 @@
-"""Fail when the manifests disagree on the lfx pin or the plugin version."""
+"""Fail when the manifests disagree on the lfx source or the plugin version."""
 
 import json
 import re
@@ -6,16 +6,23 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PINNED_FILES = [".claude-plugin/plugin.json", ".mcp.json", "gemini-extension.json", "bob/mcp.json", "README.md"]
-PIN = re.compile(r"lfx==([0-9][0-9A-Za-z.]*)")
+SERVER_FILES = [".claude-plugin/plugin.json", ".mcp.json", "gemini-extension.json", "bob/mcp.json"]
+README_SOURCE = re.compile(r"uvx --from (\S+) python")
 
 
 def read(path: str) -> str:
     return (ROOT / path).read_text(encoding="utf-8")
 
 
-def pins() -> dict[str, set[str]]:
-    return {path: set(PIN.findall(read(path))) for path in PINNED_FILES}
+def server_source(path: str) -> str | None:
+    args = json.loads(read(path))["mcpServers"]["langflow"]["args"]
+    return args[args.index("--from") + 1] if "--from" in args else None
+
+
+def sources() -> dict[str, set[str]]:
+    found = {path: {source} if (source := server_source(path)) else set() for path in SERVER_FILES}
+    found["README.md"] = {match.strip("\"'") for match in README_SOURCE.findall(read("README.md"))}
+    return found
 
 
 def versions() -> dict[str, str]:
@@ -30,20 +37,20 @@ def versions() -> dict[str, str]:
 
 def main() -> int:
     problems = []
-    found = pins()
+    found = sources()
     missing = [path for path, values in found.items() if not values]
     if missing:
-        problems.append(f"No lfx pin in: {', '.join(missing)}")
-    all_pins = set().union(*found.values())
-    if len(all_pins) > 1:
-        problems.append(f"Different lfx pins: {found}")
+        problems.append(f"No lfx source in: {', '.join(missing)}")
+    all_sources = set().union(*found.values())
+    if len(all_sources) > 1:
+        problems.append(f"Different lfx sources: {found}")
     seen = versions()
     if len(set(seen.values())) > 1:
         problems.append(f"Different plugin versions: {seen}")
     for problem in problems:
         sys.stderr.write(problem + "\n")
     if not problems:
-        sys.stdout.write(f"lfx pin {all_pins.pop()}, plugin version {next(iter(seen.values()))}\n")
+        sys.stdout.write(f"lfx source {all_sources.pop()}, plugin version {next(iter(seen.values()))}\n")
     return 1 if problems else 0
 
 
