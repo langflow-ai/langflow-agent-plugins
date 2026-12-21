@@ -12,7 +12,7 @@ Each plugin starts the [`lfx-mcp`](https://docs.langflow.org/lfx-mcp) server on 
 
 Each plugin pins the `lfx` version it runs, so every install uses a tested server; a new plugin release bumps the pin. The workspace tools (projects, versions, traces, files, schedules, evals, API keys) need `lfx` 1.15.0 or later.
 
-The first start downloads `lfx` and its dependencies, about 750 MB, and takes about 20 seconds. Some agents stop waiting for an MCP server after 10 seconds, so download it once before you install the plugin:
+The first start downloads `lfx` and its dependencies, about 700 MB, which can take longer on a slow network than some agents wait for an MCP server. Download it once before you install the plugin:
 
 ```bash
 uvx --from lfx==1.15.0 python -c "import lfx"
@@ -21,6 +21,8 @@ uvx --from lfx==1.15.0 python -c "import lfx"
 Later starts take about 2 seconds.
 
 ## Install
+
+If you already added a `langflow` MCP server by hand, for example from **Settings** > **Langflow MCP Client** in Langflow, remove it first, so the agent sees one Langflow server: `claude mcp remove langflow -s user` in Claude Code, `gemini mcp remove langflow` in Gemini CLI, the `[mcp_servers.langflow]` table in `~/.codex/config.toml` for Codex, and the `langflow` entry in `~/.bob/settings/mcp.json` for Bob.
 
 ### Claude Code
 
@@ -95,7 +97,7 @@ Bob 2.3.0 or later loads plugins from `~/.bob/plugins/`. Bob has no install-by-l
     Copy-Item -Recurse langflow-agent-plugins\skills "$HOME\.bob\plugins\langflow\"
     ```
 
-2. Set `LANGFLOW_SERVER_URL` and `LANGFLOW_API_KEY` as user environment variables, then restart Bob. The plugin's `mcp.json` reads them with `${env:LANGFLOW_SERVER_URL}` and `${env:LANGFLOW_API_KEY}`, so the key is in no file.
+2. Set `LANGFLOW_SERVER_URL` and `LANGFLOW_API_KEY` as user environment variables, then restart Bob. The plugin's `mcp.json` reads them with `${env:LANGFLOW_SERVER_URL}` and `${env:LANGFLOW_API_KEY}`, so the key is not written in the plugin's files.
 
     - Windows: `setx LANGFLOW_SERVER_URL http://localhost:7860` and `setx LANGFLOW_API_KEY <your-langflow-api-key>`.
     - macOS: quit Bob, then start it from a terminal where both variables are exported, for example with `open -a "IBM Bob"`. If Bob is already running, `open` only brings it to the front and the variables do not reach it.
@@ -127,7 +129,7 @@ If the agent reports an authentication error, check the API key. If it cannot co
 
 ## Data and telemetry
 
-The plugins send your prompts to your agent's model provider, as any agent conversation does. Tool calls go only to your Langflow server.
+The plugins send your prompts to your agent's model provider, as any agent conversation does. Tool calls run against your Langflow server only, and `uvx` downloads `lfx` from PyPI.
 
 `lfx-mcp` reports each tool call's name, success, duration, and error type to Langflow's usage telemetry. It never sends tool arguments or results. To turn this off, set `DO_NOT_TRACK=true` in the environment that starts your agent. For Bob, add `"DO_NOT_TRACK": "true"` to the `env` block of `~/.bob/plugins/langflow/mcp.json` instead.
 
