@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SERVER_FILES = [".claude-plugin/plugin.json", ".mcp.json", "gemini-extension.json", "bob/mcp.json"]
-README_SOURCE = re.compile(r"uvx --from (\S+) python")
+README_SOURCE = re.compile(r"uvx (?:--\S+ )*--from (\S+) python")
 
 
 def read(path: str) -> str:
