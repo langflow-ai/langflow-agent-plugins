@@ -29,6 +29,13 @@
       "description": "Create one in Langflow under Settings > Langflow API Keys.",
       "required": true,
       "sensitive": true
+    },
+    "toolsets": {
+      "type": "string",
+      "title": "Langflow tool groups",
+      "description": "Tool groups to load: default, all, read, or a list such as builder,core,data. Read by lfx 1.15.0 and later.",
+      "default": "default",
+      "required": false
     }
   },
   "mcpServers": {
@@ -36,12 +43,13 @@
       "command": "uvx",
       "args": [
         "--from",
-        "lfx==1.14.0",
+        "lfx==1.14.1",
         "lfx-mcp"
       ],
       "env": {
         "LANGFLOW_SERVER_URL": "${user_config.server_url}",
-        "LANGFLOW_API_KEY": "${user_config.api_key}"
+        "LANGFLOW_API_KEY": "${user_config.api_key}",
+        "LANGFLOW_MCP_TOOLSETS": "${user_config.toolsets}"
       }
     }
   }

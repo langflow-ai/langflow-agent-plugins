@@ -15,7 +15,7 @@ Each plugin pins the `lfx` version it runs, so every install uses a tested serve
 The first start downloads `lfx` and its dependencies, about 750 MB, and takes about 20 seconds. Some agents stop waiting for an MCP server after 10 seconds, so download it once before you install the plugin:
 
 ```bash
-uvx --from lfx==1.14.0 python -c "import lfx"
+uvx --from lfx==1.14.1 python -c "import lfx"
 ```
 
 Later starts take about 2 seconds.
@@ -29,7 +29,7 @@ claude plugin marketplace add langflow-ai/langflow-agent-plugins
 claude plugin install langflow@langflow
 ```
 
-Then start a Claude Code session and run `/plugin configure langflow@langflow` to enter the server URL and the API key. Installing from the shell does not ask for them; the `/plugin` menu does. Claude Code stores the key in its credential store, not in a settings file.
+Then start a Claude Code session and run `/plugin configure langflow@langflow` to enter the server URL, the API key, and optionally the tool groups. Installing from the shell does not ask for them; the `/plugin` menu does. Claude Code stores the key in its credential store, not in a settings file.
 
 ### Codex
 
@@ -69,7 +69,7 @@ default_tools_approval_mode = "approve"
 gemini extensions install https://github.com/langflow-ai/langflow-agent-plugins
 ```
 
-Gemini CLI asks for the server URL and the API key during the install. It stores the key in the system keychain. To change the values later, run `gemini extensions config langflow`.
+Gemini CLI asks for the server URL, the API key, and the tool groups during the install; leave the tool groups empty for the default. It stores the key in the system keychain. To change the values later, run `gemini extensions config langflow`.
 
 ### IBM Bob
 
@@ -101,6 +101,19 @@ Bob 2.3.0 or later loads plugins from `~/.bob/plugins/`. Bob has no install-by-l
     - macOS: start Bob from a terminal where both variables are exported, for example with `open -a "IBM Bob"`.
 
 To update, pull the clone and copy the files again.
+
+## Choose the tool groups
+
+From `lfx` 1.15.0, the server loads only the tool groups you choose, so the agent sees fewer tools and picks the right one more often. Set `LANGFLOW_MCP_TOOLSETS` to one of these values:
+
+| Value | Tools |
+|---|---|
+| `default` (or empty) | Building and running flows, plus projects, versions, run traces, models, variable names, and the security scan |
+| `all` | Everything, including files, knowledge bases, schedules, evaluations, and API keys |
+| `read` | Only the tools that change nothing |
+| A list, such as `builder,core,data` | The groups you name: `builder`, `core`, `data`, `automation`, `evals`, `access` |
+
+Claude Code and Gemini CLI ask for it as a plugin setting. For Codex, set the variable in the environment that starts Codex. For Bob, add it to the `env` block of `~/.bob/plugins/langflow/mcp.json`. With `lfx` 1.14, the server ignores it and loads all its tools.
 
 ## Check the connection
 
