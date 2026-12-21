@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "langflow",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Build, run and evaluate Langflow flows from Claude Code through the lfx-mcp server.",
   "author": {
     "name": "Langflow"
@@ -43,7 +43,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "lfx==1.14.1",
+        "lfx==1.15.0",
         "lfx-mcp"
       ],
       "env": {
