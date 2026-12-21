@@ -15,7 +15,7 @@ Each plugin pins the `lfx` version it runs, so every install uses a tested serve
 The first start downloads `lfx` and its dependencies, about 750 MB, and takes about 20 seconds. Some agents stop waiting for an MCP server after 10 seconds, so download it once before you install the plugin:
 
 ```bash
-uvx --from lfx==1.14.1 python -c "import lfx"
+uvx --from lfx==1.15.0 python -c "import lfx"
 ```
 
 Later starts take about 2 seconds.
@@ -101,6 +101,10 @@ Bob 2.3.0 or later loads plugins from `~/.bob/plugins/`. Bob has no install-by-l
     - macOS: quit Bob, then start it from a terminal where both variables are exported, for example with `open -a "IBM Bob"`. If Bob is already running, `open` only brings it to the front and the variables do not reach it.
 
 To update, pull the clone and copy the files again.
+
+## Langflow server versions
+
+The plugin works with Langflow 1.14 and later. Against a 1.14 server, `get_open_flows` and `open_page` tell the agent that the server cannot do it; every other tool works. Seeing agent edits live on the canvas and opening pages from the agent need Langflow 1.15.
 
 ## Choose the tool groups
 
