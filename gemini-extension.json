@@ -17,7 +17,7 @@
     },
     {
       "name": "Langflow tool groups",
-      "description": "Tool groups to load: default, all, read, or a list such as builder,core,data. Leave empty for the default groups. Read by lfx 1.15.0 and later.",
+      "description": "Tool groups to load: default, all, read, or a list such as builder,core,data. Enter default for the default groups. Read by lfx 1.15.0 and later.",
       "envVar": "LANGFLOW_MCP_TOOLSETS"
     }
   ],

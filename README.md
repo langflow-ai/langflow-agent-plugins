@@ -71,7 +71,7 @@ default_tools_approval_mode = "approve"
 gemini extensions install https://github.com/langflow-ai/langflow-agent-plugins
 ```
 
-Gemini CLI asks for the server URL, the API key, and the tool groups during the install; leave the tool groups empty for the default. It stores the key in the system keychain. To change the values later, run `gemini extensions config langflow`.
+Gemini CLI asks for the server URL, the API key, and the tool groups during the install; answer `default` for the tool groups (left empty, Gemini CLI reports a missing setting). It stores the key in the system keychain. To change the values later, run `gemini extensions config langflow`.
 
 ### IBM Bob
 
@@ -101,6 +101,8 @@ Bob 2.3.0 or later loads plugins from `~/.bob/plugins/`. Bob has no install-by-l
 
     - Windows: `setx LANGFLOW_SERVER_URL http://localhost:7860` and `setx LANGFLOW_API_KEY <your-langflow-api-key>`.
     - macOS: quit Bob, then start it from a terminal where both variables are exported, for example with `open -a "IBM Bob"`. If Bob is already running, `open` only brings it to the front and the variables do not reach it.
+
+To check the install, open Bob's **Settings**: the `langflow` server is listed under **MCP** and the `langflow` skill under **Skills**. The **Plugins** page lists only plugins from Bob's catalog, so it does not show this one.
 
 To update, pull the clone and copy the files again.
 
