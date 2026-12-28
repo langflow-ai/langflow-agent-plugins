@@ -45,4 +45,4 @@ When the user asks to go somewhere in the Langflow UI, such as "open settings" o
 - Do not put secrets in component fields. Ask the user to store an API key as a global variable in Langflow. Then call `list_variable_names` and set the field with `configure_component` and `use_variable`.
 - `delete_flow`, `remove_component`, `disconnect_components`, `update_flow_from_spec`, and `restore_flow_version` change or remove the user's work. Confirm with the user before you call them.
 - If a tool you need is missing, the user's `LANGFLOW_MCP_TOOLSETS` setting leaves its group out. Name the group to add: `data` (files, knowledge bases), `automation` (schedules), `evals`, or `access` (API keys).
-- If a call fails with an authentication error, tell the user to check `LANGFLOW_API_KEY` and `LANGFLOW_SERVER_URL`. Do not retry with other credentials.
+- If a call fails with an authentication error, stop and tell the user to check `LANGFLOW_API_KEY` and `LANGFLOW_SERVER_URL`. Do not call `login` and never guess a username or password: call `login` only with credentials the user gives you in this conversation.
