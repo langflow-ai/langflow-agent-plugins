@@ -23,7 +23,7 @@ Use `batch` to send several actions in one call. Refer to an earlier action's re
 
 ## Change a flow safely
 
-- Before a change the user may want to undo, call `save_flow_version`.
+- Before a change the user may want to undo, call `save_flow_version` once, not before every step. Langflow keeps a limited number of versions per flow (`max_versions_kept` in `list_flow_versions`), and a save past that limit deletes the oldest. If `list_flow_versions` shows the flow at the limit, tell the user before you save.
 - To undo, call `list_flow_versions` and pass its `flow_token` to `restore_flow_version`. A conflict means someone saved the flow after you read it: list the versions again and ask the user.
 
 ## Debug a run
@@ -43,6 +43,6 @@ When the user asks to go somewhere in the Langflow UI, such as "open settings" o
 - Connections are type-safe. An output's types must overlap with the target input's `input_types`.
 - An output named `component_as_tool` turns a component into a tool for an Agent component.
 - Do not put secrets in component fields. Ask the user to store an API key as a global variable in Langflow. Then call `list_variable_names` and set the field with `configure_component` and `use_variable`.
-- `delete_flow`, `remove_component`, `disconnect_components`, `update_flow_from_spec`, and `restore_flow_version` change or remove the user's work. Confirm with the user before you call them.
-- If a tool you need is missing, the user's `LANGFLOW_MCP_TOOLSETS` setting leaves its group out. Name the group to add: `data` (files, knowledge bases), `automation` (schedules), `evals`, or `access` (API keys).
+- `delete_flow`, `remove_component`, `disconnect_components`, `update_flow_from_spec`, and `restore_flow_version` change or remove the user's work. Confirm with the user before you call them, directly or inside `batch`.
+- If a tool you need is missing, the user's `LANGFLOW_MCP_TOOLSETS` setting leaves its group out. Name the group to add: `data` (files, knowledge bases), `automation` (schedules), `evals`, or `access` (API keys). The evaluation tools are also missing when the Langflow server turns evaluations off (`LANGFLOW_FEATURE_EVALS=false`), whatever the groups: if the user already added `evals`, tell them to ask the server's administrator to turn evaluations on, and then to restart the agent session.
 - If a call fails with an authentication error, stop and tell the user to check `LANGFLOW_API_KEY` and `LANGFLOW_SERVER_URL`. Do not call `login` and never guess a username or password: call `login` only with credentials the user gives you in this conversation.
