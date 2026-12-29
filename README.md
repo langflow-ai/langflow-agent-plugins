@@ -8,7 +8,7 @@ Each plugin starts the [`lfx-mcp`](https://docs.langflow.org/lfx-mcp) server on 
 
 ## Prerequisites
 
-- A running Langflow server, and its address, for example `http://localhost:7860`.
+- A running Langflow server, and its address, for example `http://localhost:7860`. For a server on another machine, use an `https://` address: the plugin sends the API key with every request.
 - A Langflow API key. In Langflow, go to **Settings** > **Langflow API Keys** and create one.
 - [`uv`](https://docs.astral.sh/uv/getting-started/installation/), which provides `uvx`.
 
@@ -66,6 +66,8 @@ Codex passes only the variables the plugin lists to the server: these two, plus 
 [plugins."langflow@langflow".mcp_servers.langflow]
 default_tools_approval_mode = "approve"
 ```
+
+> **Caution:** With this setting, Codex also runs the tools that delete or overwrite your work, such as `delete_flow` and `remove_component`, without asking you. Then only the skill asks the agent to confirm them, and the agent can skip it. Keep the default unless you also set `LANGFLOW_MCP_TOOLSETS=read`, which serves only the tools that change nothing.
 
 ### Gemini CLI
 
@@ -127,7 +129,7 @@ Claude Code and Gemini CLI ask for it as a plugin setting. For Codex, set the va
 
 ## Check the connection
 
-Ask the agent: "List my Langflow flows." It calls `list_flows` and shows the flows from your server.
+Ask the agent: "List my Langflow flows." It calls `list_flows` and shows the flows from your server. This works with the `default`, `all`, and `read` tool groups. If you load only groups that leave out `list_flows`, such as `data`, ask for something those groups serve instead, such as "List my Langflow files", which calls `list_files`.
 
 If the agent reports an authentication error, check the API key. If it cannot connect, check the server URL and that Langflow is running.
 
