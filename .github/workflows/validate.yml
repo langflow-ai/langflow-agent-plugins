@@ -21,7 +21,7 @@ jobs:
             python3 -m json.tool "$file" > /dev/null || { echo "Invalid JSON: $file"; exit 1; }
           done
 
-      - name: One lfx pin and one plugin version
+      - name: One lfx pin, pre-release flag, and plugin version
         run: python3 .github/scripts/check_consistency.py
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -29,7 +29,7 @@ jobs:
           node-version: 22
 
       - name: Claude Code plugin validator
-        run: npx --yes @anthropic-ai/claude-code plugin validate . --strict
+        run: npx --yes @anthropic-ai/claude-code@2.1.358 plugin validate . --strict
 
       - name: Gemini CLI extension validator
-        run: npx --yes @google/gemini-cli extensions validate .
+        run: npx --yes @google/gemini-cli@0.73.0 extensions validate .

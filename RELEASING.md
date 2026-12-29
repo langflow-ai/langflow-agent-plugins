@@ -9,14 +9,14 @@ Each plugin pins the `lfx` version that `uvx` runs. Bump the pin when a Langflow
     - `bob/mcp.json`
     - `README.md` (the download command)
 
-    A nightly pin, such as `lfx==1.15.0.dev17`, also needs `--prerelease=allow` before `--from` in each file, because a nightly depends on other pre-release packages. Remove it when you pin a released version.
+    A nightly pin, such as `lfx==1.15.0.dev17`, also needs `--prerelease=allow` before `--from` in each file, because a nightly depends on other pre-release packages. Remove it when you pin a released version: CI fails when a pre-release pin lacks the flag or a release pin keeps it.
 2. Set the same new plugin version in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`, and `gemini-extension.json` (`<next-version>-dev.<N>` for a nightly pin, such as `0.2.0-dev.17`). Claude Code keeps users on the old version until this changes.
 3. Check that no old pin is left: `git grep -n "lfx=="`.
 4. Run `claude plugin validate . --strict` and `gemini extensions validate .`.
 5. Install the plugin in each agent from your branch and ask it to list your flows.
 6. Add the version to `CHANGELOG.md`, tag it `v<plugin-version>`, and publish a GitHub release from the tag with that entry. Mark a `-dev` version as a pre-release.
 
-Starting with `lfx==1.15.0`, the server reads `LANGFLOW_MCP_TOOLSETS` to choose its tool groups. Claude Code and Gemini CLI take it as a plugin setting (`userConfig.toolsets`, and the `LANGFLOW_MCP_TOOLSETS` setting), Codex passes it through `env_vars` in `.mcp.json`, and Bob users add it to `bob/mcp.json`. CI runs `.github/scripts/check_consistency.py`, which fails when the manifests disagree on the pin or the version.
+Starting with `lfx==1.15.0`, the server reads `LANGFLOW_MCP_TOOLSETS` to choose its tool groups. Claude Code and Gemini CLI take it as a plugin setting (`userConfig.toolsets`, and the `LANGFLOW_MCP_TOOLSETS` setting), Codex passes it through `env_vars` in `.mcp.json`, and Bob users add it to `bob/mcp.json`. CI runs `.github/scripts/check_consistency.py`, which fails when the manifests disagree on the pin, the pre-release flag, or the version, or when the newest version in `CHANGELOG.md` is not the manifests' version. CI runs the Claude Code and Gemini CLI validators at the versions pinned in `.github/workflows/validate.yml`; bump them after you test with a newer agent.
 
 ## Channels
 
