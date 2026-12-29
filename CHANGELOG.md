@@ -4,6 +4,16 @@ All notable changes to the Langflow plugins for coding agents are listed here. T
 
 ## [Unreleased]
 
+### Changed
+
+- The skill asks the agent to confirm the tools that change or remove your work also when it calls them through `batch`, to save one version per change you asked for, and to tell you before a save deletes the oldest version. It also explains that the evaluation tools are missing when the Langflow server turns evaluations off.
+- The README warns that Codex's automatic approval also runs the tools that delete your work, asks for an `https://` address for a server on another machine, and gives a connection check for tool groups without `list_flows`.
+
+### Security
+
+- CI fails when a pre-release `lfx` pin lacks `--prerelease=allow`, when a release pin keeps it, or when the newest version in this changelog is not the manifests' version.
+- CI runs the Claude Code and Gemini CLI validators at pinned versions.
+
 ### Removed
 
 - The `nightly` branch, which ran the newest Langflow nightly (`lfx@latest`). Until each Langflow release, `main` pins a tested nightly, so testers install `main` with the usual commands.
