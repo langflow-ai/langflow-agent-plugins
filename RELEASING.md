@@ -20,12 +20,6 @@ Starting with `lfx==1.15.0`, the server reads `LANGFLOW_MCP_TOOLSETS` to choose 
 
 ## Channels
 
-| Channel | Where | `lfx` source | For |
-|---|---|---|---|
-| Official | `main`, tagged `v<plugin-version>` | A released pin, `lfx==<version>`; before a release, a tested nightly pin with `--prerelease=allow` | Users; the README and the Langflow docs install it |
-| Nightly | `nightly` branch | `--prerelease=allow --from lfx@latest`, the newest nightly on PyPI | Testing each new nightly before `main` pins it |
+`main` is the only branch users install. It pins a released `lfx` version; before a Langflow release, it pins a tested nightly with `--prerelease=allow`, such as `lfx==1.15.0.dev17` with plugin version `0.2.0-dev.17`. To test a newer nightly, bump the pin and the version on `main` as described above.
 
-Testers install the nightly channel by ref: `langflow-ai/langflow-agent-plugins#nightly` in Claude Code, `--ref nightly` in Codex and Gemini CLI, `git clone -b nightly` for Bob. The branch carries its own manifests and version (`<next-version>-nightly.N`); after a change on `main`, merge `main` into it and keep its source and version.
-
-To test a Langflow change that has not reached a nightly, use a temporary branch whose manifests run `uvx --from "git+https://github.com/langflow-ai/langflow@<sha>#subdirectory=src/lfx" lfx-mcp`, and delete it once the change is in a nightly.
-
+To test a Langflow change that has not reached a nightly, use a temporary branch whose manifests run `uvx --from "git+https://github.com/langflow-ai/langflow@<sha>#subdirectory=src/lfx" lfx-mcp`. Install it by ref (`langflow-ai/langflow-agent-plugins#<branch>` in Claude Code, `--ref <branch>` in Codex and Gemini CLI, `git clone -b <branch>` for Bob), and delete the branch once the change is in a nightly.

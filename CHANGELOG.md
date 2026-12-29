@@ -2,6 +2,12 @@
 
 All notable changes to the Langflow plugins for coding agents are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). Every manifest carries the same plugin version, and each version pins one `lfx` version.
 
+## [Unreleased]
+
+### Removed
+
+- The `nightly` branch, which ran the newest Langflow nightly (`lfx@latest`). Until each Langflow release, `main` pins a tested nightly, so testers install `main` with the usual commands.
+
 ## [0.2.0-dev.17] - 2026-12-29
 
 Pre-release. Until Langflow 1.15.0 ships, the plugin runs the Langflow nightly `lfx==1.15.0.dev17`. On the release day, version 0.2.0 pins `lfx==1.15.0`; the install commands do not change.
@@ -10,7 +16,6 @@ Pre-release. Until Langflow 1.15.0 ships, the plugin runs the Langflow nightly `
 
 - The Langflow 1.15 tools: projects, flow versions and restore, run traces, models, global variable names, the flow security scan, the flows open in the browser, and opening Langflow pages. With the `all` tool groups, also files, knowledge bases, schedules, evaluations and API keys.
 - `langflow` skill v2: the agent finds the flow on screen, saves a version before a change you may undo, reads the run trace when a run fails, scans a flow before you share it, opens Langflow pages, and tells Langflow when it finished editing.
-- `nightly` branch, which runs the newest Langflow nightly for testing (`--prerelease=allow --from lfx@latest`).
 
 ### Changed
 
@@ -37,5 +42,6 @@ First release.
 - `langflow` skill for building, running and checking flows, and `GEMINI.md` for Gemini CLI.
 - CI: every JSON file parses, all manifests agree on the `lfx` source and the plugin version, and the Claude Code and Gemini CLI validators pass.
 
+[Unreleased]: https://github.com/langflow-ai/langflow-agent-plugins/compare/v0.2.0-dev.17...HEAD
 [0.2.0-dev.17]: https://github.com/langflow-ai/langflow-agent-plugins/compare/v0.1.0...v0.2.0-dev.17
 [0.1.0]: https://github.com/langflow-ai/langflow-agent-plugins/releases/tag/v0.1.0
