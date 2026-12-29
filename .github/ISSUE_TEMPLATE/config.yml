@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a bug or ask for a feature
+    url: https://github.com/langflow-ai/langflow/issues
+    about: Issues for the plugins are tracked in the Langflow repository. Mention the plugin and your coding agent.
+  - name: Report a security vulnerability
+    url: https://github.com/langflow-ai/langflow-agent-plugins/blob/main/SECURITY.md
+    about: Report it privately, never in a public issue.

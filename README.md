@@ -137,6 +137,10 @@ The plugins send your prompts to your agent's model provider, as any agent conve
 
 `lfx-mcp` reports each tool call's name, success, duration, and error type to Langflow's usage telemetry. It never sends tool arguments or results. To turn this off, set `DO_NOT_TRACK=true` in the environment that starts your agent. For Bob, add `"DO_NOT_TRACK": "true"` to the `env` block of `~/.bob/plugins/langflow/mcp.json` instead.
 
+## Contributing and security
+
+This repository does not accept pull requests from outside the Langflow team. Report bugs and ideas in the [Langflow repository](https://github.com/langflow-ai/langflow/issues), and security issues as [SECURITY.md](SECURITY.md) describes. Each version's changes are in [CHANGELOG.md](CHANGELOG.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
