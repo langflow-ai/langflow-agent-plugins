@@ -8,7 +8,9 @@ Each plugin pins the `lfx` version that `uvx` runs. Bump the pin when a Langflow
     - `gemini-extension.json`
     - `bob/mcp.json`
     - `README.md` (the download command)
-2. Set the same new plugin version in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`, and `gemini-extension.json`. Claude Code keeps users on the old version until this changes.
+
+    A nightly pin, such as `lfx==1.15.0.dev17`, also needs `--prerelease=allow` before `--from` in each file, because a nightly depends on other pre-release packages. Remove it when you pin a released version.
+2. Set the same new plugin version in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`, and `gemini-extension.json` (`<next-version>-dev.<N>` for a nightly pin, such as `0.2.0-dev.17`). Claude Code keeps users on the old version until this changes.
 3. Check that no old pin is left: `git grep -n "lfx=="`.
 4. Run `claude plugin validate . --strict` and `gemini extensions validate .`.
 5. Install the plugin in each agent from your branch and ask it to list your flows.
@@ -20,9 +22,10 @@ Starting with `lfx==1.15.0`, the server reads `LANGFLOW_MCP_TOOLSETS` to choose 
 
 | Channel | Where | `lfx` source | For |
 |---|---|---|---|
-| Official | `main`, tagged `v<plugin-version>` | A released pin, `lfx==<version>` | Users; the README and the Langflow docs install it |
-| Nightly | `nightly` branch | `--prerelease=allow --from lfx@latest`, the newest nightly on PyPI | Testing a Langflow release before it ships |
-| Next | `next` branch | A Langflow commit, `git+https://github.com/langflow-ai/langflow@<sha>#subdirectory=src/lfx` | Testing a Langflow change before it reaches a nightly |
+| Official | `main`, tagged `v<plugin-version>` | A released pin, `lfx==<version>`; before a release, a tested nightly pin with `--prerelease=allow` | Users; the README and the Langflow docs install it |
+| Nightly | `nightly` branch | `--prerelease=allow --from lfx@latest`, the newest nightly on PyPI | Testing each new nightly before `main` pins it |
 
-Testers install a channel by ref: `langflow-ai/langflow-agent-plugins#nightly` in Claude Code, `--ref nightly` in Codex and Gemini CLI, `git clone -b nightly` for Bob. The channel branches carry their own manifests and version (`<next-version>-nightly.N`, `<next-version>-next.N`); after a change on `main`, merge `main` into them and keep their source and version. Delete `next` once its change is in a nightly.
+Testers install the nightly channel by ref: `langflow-ai/langflow-agent-plugins#nightly` in Claude Code, `--ref nightly` in Codex and Gemini CLI, `git clone -b nightly` for Bob. The branch carries its own manifests and version (`<next-version>-nightly.N`); after a change on `main`, merge `main` into it and keep its source and version.
+
+To test a Langflow change that has not reached a nightly, use a temporary branch whose manifests run `uvx --from "git+https://github.com/langflow-ai/langflow@<sha>#subdirectory=src/lfx" lfx-mcp`, and delete it once the change is in a nightly.
 

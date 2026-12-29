@@ -1,6 +1,6 @@
 {
   "name": "langflow",
-  "version": "0.2.0",
+  "version": "0.2.0-dev.17",
   "description": "Build, run and evaluate Langflow flows from Gemini CLI through the lfx-mcp server.",
   "contextFileName": "GEMINI.md",
   "settings": [
@@ -25,8 +25,9 @@
     "langflow": {
       "command": "uvx",
       "args": [
+        "--prerelease=allow",
         "--from",
-        "lfx==1.15.0",
+        "lfx==1.15.0.dev17",
         "lfx-mcp"
       ]
     }
