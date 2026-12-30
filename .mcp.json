@@ -5,7 +5,7 @@
       "args": [
         "--prerelease=allow",
         "--from",
-        "lfx==1.15.0.dev17",
+        "git+https://github.com/langflow-ai/langflow@9fc79476d876efec4f0ac172771a85cf286cf20e#subdirectory=src/lfx",
         "lfx-mcp"
       ],
       "env_vars": [

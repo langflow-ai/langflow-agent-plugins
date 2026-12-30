@@ -1,6 +1,6 @@
 # Langflow plugins for coding agents
 
-> **Pre-release.** Until Langflow 1.15.0 ships, the plugin pins the Langflow nightly build `lfx==1.15.0.dev17`, which needs `--prerelease=allow`. On the release day it pins `lfx==1.15.0`; the install commands stay the same.
+> **QA build.** This `qa-17228` branch runs `lfx` from Langflow pull request #17228 (commit `9fc79476d8`), so QA can test its fixes before they reach a nightly. Install it by ref: `langflow-ai/langflow-agent-plugins#qa-17228` in Claude Code, `--ref qa-17228` in Codex and Gemini CLI, `git clone -b qa-17228` for Bob. Users install `main`.
 
 Connect Claude Code, Codex, Gemini CLI, or IBM Bob to your Langflow server. The agent can then build, run, and debug flows from your terminal or IDE. Flows it creates appear in the Langflow UI.
 
@@ -17,7 +17,7 @@ Each plugin pins the `lfx` version it runs, so every install uses a tested serve
 The first start downloads `lfx` and its dependencies, about 700 MB, which can take longer on a slow network than some agents wait for an MCP server. Download it once before you install the plugin:
 
 ```bash
-uvx --prerelease=allow --from lfx==1.15.0.dev17 python -c "import lfx"
+uvx --prerelease=allow --from "git+https://github.com/langflow-ai/langflow@9fc79476d876efec4f0ac172771a85cf286cf20e#subdirectory=src/lfx" python -c "import lfx"
 ```
 
 Later starts take about 2 seconds.
