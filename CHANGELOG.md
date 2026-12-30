@@ -12,11 +12,12 @@ All notable changes to the Langflow plugins for coding agents are listed here. T
 
 ### Fixed
 
+- Codex ran the Langflow tools without asking, although the README said it asks before each one. The plugin now sets `default_tools_approval_mode = "prompt"` for the Langflow server.
 - The Gemini CLI install command installed 0.1.0, the newest stable GitHub release, instead of the version on `main`. It now passes `--ref main`.
 
 ### Security
 
-- Codex asks you every time before `delete_flow`, `remove_component`, `disconnect_components`, `update_flow_from_spec`, `restore_flow_version`, and `create_api_key`, also when you approve the other Langflow tools without asking.
+- Codex asks you every time before `delete_flow`, `remove_component`, `disconnect_components`, `update_flow_from_spec`, `restore_flow_version`, and `create_api_key`, also when you set the other Langflow tools to run without asking.
 - CI fails when a pre-release `lfx` pin lacks `--prerelease=allow`, when a release pin keeps it, or when the newest version in this changelog is not the manifests' version.
 - CI runs the Claude Code and Gemini CLI validators at pinned versions.
 
