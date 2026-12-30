@@ -76,6 +76,8 @@ Codex asks you before every Langflow tool call. If your Codex config sets `appro
 default_tools_approval_mode = "approve"
 ```
 
+`codex exec` cannot ask and cancels every call that needs your approval: it runs the Langflow tools only with this setting, and never the six tools above.
+
 ### Gemini CLI
 
 ```bash
