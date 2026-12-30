@@ -13,7 +13,24 @@
         "LANGFLOW_API_KEY",
         "LANGFLOW_MCP_TOOLSETS",
         "DO_NOT_TRACK"
-      ]
+      ],
+      "tools": {
+        "delete_flow": {
+          "approval_mode": "prompt"
+        },
+        "remove_component": {
+          "approval_mode": "prompt"
+        },
+        "disconnect_components": {
+          "approval_mode": "prompt"
+        },
+        "update_flow_from_spec": {
+          "approval_mode": "prompt"
+        },
+        "restore_flow_version": {
+          "approval_mode": "prompt"
+        }
+      }
     }
   }
 }
