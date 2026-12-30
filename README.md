@@ -69,12 +69,14 @@ Then start a Claude Code session and run `/plugin configure langflow@langflow` t
     codex plugin add langflow@langflow
     ```
 
-Codex asks you every time before the tools that delete or overwrite your work, `delete_flow`, `remove_component`, `disconnect_components`, `update_flow_from_spec`, and `restore_flow_version`, and before `create_api_key`. For the other tools, it follows their hints: it runs the tools that read, add, or edit without asking, and asks before the tools that run a flow, reach outside Langflow, or save a version, such as `run_flow`, `create_flow_from_spec`, and `batch`. If your Codex config sets `approvals_reviewer = "auto_review"`, Codex's automatic reviewer answers these requests instead of you. To run the other tools without asking, add this to `~/.codex/config.toml`; the six tools above still ask:
+Codex asks you before every Langflow tool call. If your Codex config sets `approvals_reviewer = "auto_review"`, Codex's automatic reviewer answers these requests instead of you. To run the tools without asking, add this to `~/.codex/config.toml`; Codex still asks you every time before the tools that delete or overwrite your work, `delete_flow`, `remove_component`, `disconnect_components`, `update_flow_from_spec`, and `restore_flow_version`, and before `create_api_key`:
 
 ```toml
 [plugins."langflow@langflow".mcp_servers.langflow]
 default_tools_approval_mode = "approve"
 ```
+
+`codex exec` cannot ask and cancels every call that needs your approval: it runs the Langflow tools only with this setting, and never the six tools above.
 
 ### Gemini CLI
 
