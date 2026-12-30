@@ -2,6 +2,8 @@
 
 Each plugin pins the `lfx` version that `uvx` runs. Bump the pin when a Langflow release ships a new `lfx`, on the day that `lfx` version reaches PyPI: that release's Langflow docs tell users to download it.
 
+Every change reaches `main` through a pull request, with one approval from a code owner (see `.github/CODEOWNERS`) and a green Validate run. Nobody can push to `main` directly.
+
 1. Replace `lfx==<old>` with `lfx==<new>` in these files:
     - `.claude-plugin/plugin.json`
     - `.mcp.json`
