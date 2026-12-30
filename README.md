@@ -69,7 +69,7 @@ Then start a Claude Code session and run `/plugin configure langflow@langflow` t
     codex plugin add langflow@langflow
     ```
 
-Codex asks you every time before the tools that delete or overwrite your work: `delete_flow`, `remove_component`, `disconnect_components`, `update_flow_from_spec`, and `restore_flow_version`. For the other tools, it follows its own rules: it runs the tools that read, or that change only the flow being built, without asking, and asks before the tools that run flows or reach outside Langflow, such as `run_flow`. If your Codex config sets `approvals_reviewer = "auto_review"`, Codex's automatic reviewer answers these requests instead of you. To run the other tools without asking, add this to `~/.codex/config.toml`; the five tools above still ask:
+Codex asks you every time before the tools that delete or overwrite your work, `delete_flow`, `remove_component`, `disconnect_components`, `update_flow_from_spec`, and `restore_flow_version`, and before `create_api_key`. For the other tools, it follows their hints: it runs the tools that read, add, or edit without asking, and asks before the tools that run a flow, reach outside Langflow, or save a version, such as `run_flow`, `create_flow_from_spec`, and `batch`. If your Codex config sets `approvals_reviewer = "auto_review"`, Codex's automatic reviewer answers these requests instead of you. To run the other tools without asking, add this to `~/.codex/config.toml`; the six tools above still ask:
 
 ```toml
 [plugins."langflow@langflow".mcp_servers.langflow]

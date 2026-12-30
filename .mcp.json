@@ -29,6 +29,9 @@
         },
         "restore_flow_version": {
           "approval_mode": "prompt"
+        },
+        "create_api_key": {
+          "approval_mode": "prompt"
         }
       }
     }

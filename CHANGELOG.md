@@ -16,7 +16,7 @@ All notable changes to the Langflow plugins for coding agents are listed here. T
 
 ### Security
 
-- Codex asks you every time before `delete_flow`, `remove_component`, `disconnect_components`, `update_flow_from_spec`, and `restore_flow_version`, also when you approve the other Langflow tools without asking.
+- Codex asks you every time before `delete_flow`, `remove_component`, `disconnect_components`, `update_flow_from_spec`, `restore_flow_version`, and `create_api_key`, also when you approve the other Langflow tools without asking.
 - CI fails when a pre-release `lfx` pin lacks `--prerelease=allow`, when a release pin keeps it, or when the newest version in this changelog is not the manifests' version.
 - CI runs the Claude Code and Gemini CLI validators at pinned versions.
 
