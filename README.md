@@ -53,27 +53,36 @@ Then start a Claude Code session and run `/plugin configure langflow@langflow` t
     $env:LANGFLOW_API_KEY = "<your-langflow-api-key>"
     ```
 
-2. Add the plugin:
+2. Keep the key out of Codex's shell. Codex saves the variables exported in your shell to a file in `~/.codex/shell_snapshots/` and passes them to the commands it runs, so add this to `~/.codex/config.toml`:
+
+    ```toml
+    [shell_environment_policy]
+    exclude = ["LANGFLOW_API_KEY"]
+    ```
+
+    The Langflow server still receives the key: Codex passes only the variables the plugin lists to it, which are these two, plus `LANGFLOW_MCP_TOOLSETS` and `DO_NOT_TRACK` when you set them.
+
+3. Add the plugin:
 
     ```bash
     codex plugin marketplace add langflow-ai/langflow-agent-plugins
     codex plugin add langflow@langflow
     ```
 
-Codex passes only the variables the plugin lists to the server: these two, plus `LANGFLOW_MCP_TOOLSETS` and `DO_NOT_TRACK` when you set them. The key is in no file. Codex asks you to approve each Langflow tool call. To approve them without asking, add this to `~/.codex/config.toml`:
+Codex asks you every time before the tools that delete or overwrite your work: `delete_flow`, `remove_component`, `disconnect_components`, `update_flow_from_spec`, and `restore_flow_version`. For the other tools, it follows its own rules: it runs the tools that read, or that change only the flow being built, without asking, and asks before the tools that run flows or reach outside Langflow, such as `run_flow`. If your Codex config sets `approvals_reviewer = "auto_review"`, Codex's automatic reviewer answers these requests instead of you. To run the other tools without asking, add this to `~/.codex/config.toml`; the five tools above still ask:
 
 ```toml
 [plugins."langflow@langflow".mcp_servers.langflow]
 default_tools_approval_mode = "approve"
 ```
 
-> **Caution:** With this setting, Codex also runs the tools that delete or overwrite your work, such as `delete_flow` and `remove_component`, without asking you. Then only the skill asks the agent to confirm them, and the agent can skip it. Keep the default unless you also set `LANGFLOW_MCP_TOOLSETS=read`, which serves only the tools that change nothing.
-
 ### Gemini CLI
 
 ```bash
-gemini extensions install https://github.com/langflow-ai/langflow-agent-plugins
+gemini extensions install https://github.com/langflow-ai/langflow-agent-plugins --ref main
 ```
+
+`--ref main` installs the same version as the other agents. Without it, Gemini CLI installs the newest stable GitHub release, which can be older.
 
 Gemini CLI asks for the server URL, the API key, and the tool groups during the install; answer `default` for the tool groups (left empty, Gemini CLI reports a missing setting). It stores the key in the system keychain. To change the values later, run `gemini extensions config langflow`.
 

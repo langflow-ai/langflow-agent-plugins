@@ -6,11 +6,17 @@ All notable changes to the Langflow plugins for coding agents are listed here. T
 
 ### Changed
 
-- The skill asks the agent to confirm the tools that change or remove your work also when it calls them through `batch`, to save one version per change you asked for, and to tell you before a save deletes the oldest version. It also explains that the evaluation tools are missing when the Langflow server turns evaluations off.
-- The README warns that Codex's automatic approval also runs the tools that delete your work, asks for an `https://` address for a server on another machine, and gives a connection check for tool groups without `list_flows`.
+- The skill and `GEMINI.md` ask the agent to confirm before a tool that changes or removes your work, even when you asked for the change, and to wait for your answer; this also holds inside `batch`. The skill also asks the agent to save one version per change you asked for, to tell you before a save deletes the oldest version, and explains that the evaluation tools are missing when the Langflow server turns evaluations off.
+- When Langflow does not answer, the skill and `GEMINI.md` ask the agent to give you the address the error names, and never to show environment variables or the API key.
+- The README keeps the API key out of Codex's shell snapshots with `shell_environment_policy`, says which Langflow tools Codex asks you about, asks for an `https://` address for a server on another machine, and gives a connection check for tool groups without `list_flows`.
+
+### Fixed
+
+- The Gemini CLI install command installed 0.1.0, the newest stable GitHub release, instead of the version on `main`. It now passes `--ref main`.
 
 ### Security
 
+- Codex asks you every time before `delete_flow`, `remove_component`, `disconnect_components`, `update_flow_from_spec`, and `restore_flow_version`, also when you approve the other Langflow tools without asking.
 - CI fails when a pre-release `lfx` pin lacks `--prerelease=allow`, when a release pin keeps it, or when the newest version in this changelog is not the manifests' version.
 - CI runs the Claude Code and Gemini CLI validators at pinned versions.
 
