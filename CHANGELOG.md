@@ -25,6 +25,10 @@ All notable changes to the Langflow plugins for coding agents are listed here. T
 
 - The `nightly` branch, which ran the newest Langflow nightly (`lfx@latest`). Until each Langflow release, `main` pins a tested nightly, so testers install `main` with the usual commands.
 
+## [0.2.0-dev.17.qa.2] - 2026-12-30
+
+QA build on the `qa-17228` branch only. Same `lfx` as 0.2.0-dev.17.qa.1; Codex now asks before every Langflow tool call, as listed under Unreleased. A new version, so the agents install the new files.
+
 ## [0.2.0-dev.17.qa.1] - 2026-12-30
 
 QA build on the `qa-17228` branch only, not on `main`. It runs `lfx` from Langflow pull request #17228 (commit `9fc79476d8`), which adds the `lfx` fixes listed under Unreleased: confirm-first tool descriptions, `login` hidden when an API key is set, the 405 message of `open_page` on older Langflow, and the address of a server that does not answer. It includes everything under Unreleased.
